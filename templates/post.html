@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block og_type %}article{% endblock %}
+{% block schema %}
+    <script type="application/ld+json">
+    [{"@context": "https://schema.org", "@type": "BlogPosting",
+      "headline": {{ post.title|tojson }}, "description": {{ post.description|tojson }},
+      "url": "{{ site }}{{ post.path }}", "mainEntityOfPage": "{{ site }}{{ post.path }}",
+      "datePublished": "{{ post.date }}", "dateModified": "{{ post.updated }}",
+      "wordCount": {{ post.words }}, "articleSection": {{ post.category|tojson }},
+      "keywords": {{ post.keywords|tojson }},
+      "image": "{{ site }}{{ url_for('static', filename='og-image.png') }}",
+      "author": {"@type": "Person", "name": "Tayyab Abid", "url": "{{ site }}/about"},
+      "publisher": {"@type": "Organization", "name": "QuickLance", "logo": {"@type": "ImageObject", "url": "{{ site }}{{ url_for('static', filename='og-image.png') }}"}}},
+     {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "Home", "item": "{{ site }}/"},
+      {"@type": "ListItem", "position": 2, "name": "Blog", "item": "{{ site }}/blog"},
+      {"@type": "ListItem", "position": 3, "name": {{ post.title|tojson }}, "item": "{{ site }}{{ post.path }}"}]}]
+    </script>
+{% endblock %}
+{% block content %}
+<article class="prose">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="{{ url_for('home') }}">Home</a> &rsaquo; <a href="{{ url_for('blog_index') }}">Blog</a> &rsaquo; <span>{{ post.category }}</span></nav>
+    <h1>{{ post.title }}</h1>
+    <p class="post-meta">By <a href="{{ url_for('about') }}">Tayyab Abid</a> &bull; Published {{ post.date_human }}{% if post.updated != post.date %} &bull; Updated {{ post.updated }}{% endif %} &bull; {{ post.minutes }} min read</p>
+    {{ post.body|safe }}
+
+    <div class="cta-box">
+        <strong>Free tools for your next client</strong>
+        <p>Create a clean invoice in PKR, USD, EUR, GBP and more, or draft a proposal in seconds. No signup.</p>
+        <a class="link-btn" href="{{ url_for('invoice_page') }}">Invoice Generator</a>
+        <a class="link-btn" href="{{ url_for('proposal_page') }}">Proposal Writer</a>
+    </div>
+</article>
+
+{% if related %}
+<section class="related">
+    <h2 class="section-title">Related articles</h2>
+    <div class="post-grid">
+        {% for p in related %}
+        <a class="post-card" href="{{ p.path }}">
+            <span class="post-cat">{{ p.category }}</span>
+            <h3>{{ p.title }}</h3>
+            <p>{{ p.description }}</p>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+{% endblock %}

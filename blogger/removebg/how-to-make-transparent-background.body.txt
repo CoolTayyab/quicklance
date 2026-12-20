@@ -1,0 +1,82 @@
+<p>To make a transparent background image, upload your photo to our <a href="https://removebgfromimagefree.blogspot.com/p/remove-background-from-image-free-no.html">free background remover</a>, leave the background set to transparent instead of a colour, and download the result as a PNG. The PNG format is important, because JPG files cannot store transparency. Everything runs in your browser, so your image stays on your device.</p>
+<p>This guide focuses on transparency itself: what it is, how to get clean edges, and how to keep the background transparent after you share or reuse the file.</p>
+
+<h2>What a transparent background really means</h2>
+<p>A normal photo fills every pixel with a colour. A transparent image has pixels that are empty, so whatever sits behind the image shows through. That is why a logo with a transparent background can sit neatly on a red banner, a white document or a dark website without an ugly box around it.</p>
+<p>In most editors, transparent areas are shown as a grey and white checkerboard. That pattern is not part of your image. It is only the editor's way of showing "nothing here". If you see a real checkerboard printed inside a downloaded image, the file is not truly transparent.</p>
+<p>Transparency is useful for:</p>
+<ul>
+<li>Logos that need to go on different coloured backgrounds</li>
+<li>WhatsApp and Telegram stickers</li>
+<li>Product cut-outs for banners, flyers and social posts</li>
+<li>Signatures to place on documents</li>
+<li>Your photo placed into a design in Canva, PowerPoint or Word</li>
+</ul>
+
+<h2>PNG vs JPG: why the file type matters</h2>
+<p>This is where many people go wrong. The tool gives you a PNG, which can hold transparent pixels. If you later convert or save that file as a JPG, the transparency is lost and the empty area is filled with a solid colour, usually white or black.</p>
+<table>
+<thead>
+<tr><th>Format</th><th>Supports transparency?</th><th>Best for</th></tr>
+</thead>
+<tbody>
+<tr><td>PNG</td><td>Yes</td><td>Logos, stickers, cut-outs, designs</td></tr>
+<tr><td>JPG / JPEG</td><td>No</td><td>Ordinary photos with a full background</td></tr>
+<tr><td>WEBP</td><td>Yes, in most modern apps</td><td>Websites, when the app supports it</td></tr>
+</tbody>
+</table>
+<p>So keep your file as PNG for as long as you need the transparency. Only turn it into a JPG if you are adding a solid background anyway.</p>
+
+<h2>Step-by-step: create a transparent PNG</h2>
+<ol>
+<li><strong>Open the tool.</strong> Visit the <a href="https://removebgfromimagefree.blogspot.com/p/remove-background-from-image-free-no.html">Remove BG tool</a>. Give the AI model a moment to load the first time.</li>
+<li><strong>Upload the image.</strong> Choose a clear photo where the subject stands out from the background.</li>
+<li><strong>Keep the background transparent.</strong> Do not select a colour fill. The preview shows the checkerboard behind your subject.</li>
+<li><strong>Check the edges against the checkerboard.</strong> Leftover background often shows up as a thin coloured line around the subject.</li>
+<li><strong>Adjust cut-off.</strong> Raise it a little to remove a faint halo. Lower it if parts of your subject are disappearing.</li>
+<li><strong>Adjust softness.</strong> Use a softer edge for people, hair and pets. Use a sharper edge for logos, text and products.</li>
+<li><strong>Turn on trim.</strong> Trim removes empty transparent space around the subject so the image is tightly cropped.</li>
+<li><strong>Download as PNG.</strong> Save the file and keep the .png extension.</li>
+</ol>
+
+<h2>Why the trim option matters for transparent images</h2>
+<p>When the background is removed, the image keeps its original size. If your subject was small in the middle of a large photo, you end up with a big transparent canvas and a small subject in the centre. That causes problems:</p>
+<ul>
+<li>In Canva or PowerPoint, the selection box is much bigger than the visible object, which makes it awkward to position.</li>
+<li>A sticker may look tiny because most of it is empty space.</li>
+<li>The file can be larger than it needs to be.</li>
+</ul>
+<p>Trim crops the canvas down to the subject, so the edges of the image match the edges of what you can see. For stickers, logos and signatures, trim is almost always worth turning on. Leave it off only if you need the subject to stay in the same position as the original photo, for example when you are lining up several images.</p>
+
+<h2>Keeping transparency when you share or reuse the file</h2>
+<h3>My transparent image turned white or black</h3>
+<p>This usually happens for one of three reasons. The file was saved or converted to JPG. The app you used does not support transparency and fills it in. Or the image was sent through a chat app that compresses pictures into JPG. To avoid this, send the PNG as a document or file rather than as a photo, so the app does not recompress it.</p>
+<h3>Using it in Word or PowerPoint</h3>
+<p>Insert the PNG as a picture. Transparency is kept, and the slide or page colour shows through. If you copy and paste from some apps, the transparency can be lost, so inserting the file is more reliable.</p>
+<h3>Using it in Canva</h3>
+<p>Upload the PNG as an image. It will sit on your design without a box. If you see a white rectangle, the file you uploaded was not transparent. Go back and download the PNG again from the tool.</p>
+<h3>Making a WhatsApp sticker</h3>
+<p>Remove the background, trim the image, and download the PNG. Then use a sticker-maker app of your choice to add it to WhatsApp. Sticker apps usually have their own size rules, so follow that app's instructions.</p>
+
+<h2>Troubleshooting edges on transparent images</h2>
+<p>Problems that are hard to see on a white background become obvious once the background is transparent and the image sits on a dark or coloured design.</p>
+<h3>Thin coloured halo around the subject</h3>
+<p>This is leftover background colour along the edge. Raise the cut-off slightly and lower the softness a little. Test the result by placing it on a dark background in your design app.</p>
+<h3>Hair looks chopped or patchy</h3>
+<p>Lower the cut-off to keep fine strands and add a bit of softness. A photo taken against a plain, contrasting wall makes hair much easier to separate.</p>
+<h3>Shadows stay attached</h3>
+<p>A shadow on the floor can stay as a grey patch under the subject. Raise the cut-off to clear light shadows. If the shadow is strong, the easiest fix is to retake the photo with softer, more even light.</p>
+<h3>White logo on a white background</h3>
+<p>If the subject and background are almost the same colour, the AI may remove parts of the subject. Our article on <a href="https://removebgfromimagefree.blogspot.com/2026/12/remove-white-background-from-image.html">how to remove a white background from an image</a> covers this case in detail.</p>
+<h3>Low-resolution source image</h3>
+<p>Small or heavily compressed images give jagged edges that look worse on a transparent background. Use the original file wherever possible. For the basics of the whole process, see our main guide on <a href="https://removebgfromimagefree.blogspot.com/2026/12/how-to-remove-background-from-image.html">how to remove the background from an image</a>.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Why can't I save a transparent image as JPG?</h3>
+<p>The JPG format has no way to store empty pixels. Any transparent area is filled with a solid colour when the file is saved as JPG. Keep it as PNG to keep transparency.</p>
+<h3>Is the grey and white checkerboard part of my image?</h3>
+<p>No. The checkerboard is just how the preview shows transparent areas. It will not appear in your downloaded PNG.</p>
+<h3>Should I always use trim?</h3>
+<p>Use it for logos, stickers and cut-outs you will place into designs. Skip it if you need the subject to stay in its original position on the canvas.</p>
+<h3>Does the tool upload my image to a server?</h3>
+<p>No. The AI model runs in your browser, so the background is removed on your own device.</p>

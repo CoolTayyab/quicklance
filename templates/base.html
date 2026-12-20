@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ seo.title }}</title>
+    <meta name="description" content="{{ seo.description }}">
+    <meta name="robots" content="{% block robots %}index, follow, max-image-preview:large, max-snippet:-1{% endblock %}">
+    <link rel="canonical" href="{{ site }}{{ seo.path }}">
+    <meta property="og:type" content="{% block og_type %}website{% endblock %}">
+    <meta property="og:site_name" content="{{ site_name }}">
+    <meta property="og:title" content="{{ seo.title }}">
+    <meta property="og:description" content="{{ seo.description }}">
+    <meta property="og:url" content="{{ site }}{{ seo.path }}">
+    <meta property="og:image" content="{{ site }}{{ url_for('static', filename='og-image.png') }}">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ seo.title }}">
+    <meta name="twitter:description" content="{{ seo.description }}">
+    <meta name="twitter:image" content="{{ site }}{{ url_for('static', filename='og-image.png') }}">
+    <meta name="theme-color" content="#0b1120">
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=3">
+    <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "Organization", "name": "{{ site_name }}", "url": "{{ site }}/",
+     "logo": "{{ site }}{{ url_for('static', filename='og-image.png') }}",
+     "contactPoint": {"@type": "ContactPoint", "email": "{{ contact_email }}", "contactType": "customer support"}}
+    </script>
+    {% block schema %}{% endblock %}
+    {% if adsense_client %}
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ adsense_client }}" crossorigin="anonymous"></script>
+    {% endif %}
+</head>
+<body>
+    <canvas id="bg-canvas" class="no-print" aria-hidden="true"></canvas>
+
+    <nav class="site-nav no-print" aria-label="Main">
+        <a class="brand" href="{{ url_for('home') }}">
+            <svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#2563eb" stroke="#93c5fd" stroke-width="4"/><path d="M55 15 L25 55 H50 L45 85 L75 45 H50 Z" fill="#facc15"/></svg>
+            <span>QuickLance</span>
+        </a>
+        <div class="nav-links">
+            <a href="{{ url_for('invoice_page') }}">Invoice Generator</a>
+            <a href="{{ url_for('proposal_page') }}">Proposal Writer</a>
+            <a href="{{ url_for('blog_index') }}">Blog</a>
+            <a href="{{ url_for('about') }}">About</a>
+            <a href="{{ url_for('contact') }}">Contact</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+
+    <footer class="no-print">
+        <div class="footer-cols">
+            <div>
+                <strong>Tools</strong>
+                <a href="{{ url_for('invoice_page') }}">Invoice Generator</a>
+                <a href="{{ url_for('proposal_page') }}">Proposal Writer</a>
+            </div>
+            <div>
+                <strong>Learn</strong>
+                <a href="{{ url_for('blog_index') }}">Blog</a>
+                <a href="{{ url_for('about') }}">About</a>
+                <a href="{{ url_for('contact') }}">Contact</a>
+            </div>
+            <div>
+                <strong>Legal</strong>
+                <a href="{{ url_for('privacy') }}">Privacy Policy</a>
+                <a href="{{ url_for('terms') }}">Terms of Use</a>
+                <a href="{{ url_for('disclaimer') }}">Disclaimer</a>
+            </div>
+        </div>
+        <p>&copy; {{ current_year }} QuickLance Freelancer Studio &bull; Developed by <strong>Tayyab Abid</strong> &bull;
+        <a href="mailto:{{ contact_email }}">{{ contact_email }}</a></p>
+    </footer>
+
+    {% block scripts %}{% endblock %}
+    <script>
+        // Animated particle background (skipped for users who prefer reduced motion)
+        (function () {
+            const canvas = document.getElementById('bg-canvas');
+            if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const ctx = canvas.getContext('2d');
+            const pts = [];
+            function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+            window.addEventListener('resize', resize); resize();
+            const n = window.innerWidth < 700 ? 30 : 60;
+            for (let i = 0; i < n; i++) pts.push({ x: Math.random()*canvas.width, y: Math.random()*canvas.height, vx: (Math.random()-0.5)*0.8, vy: (Math.random()-0.5)*0.8 });
+            function anim() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                pts.forEach((p, i) => {
+                    p.x += p.vx; p.y += p.vy;
+                    if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                    if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+                    ctx.fillStyle = 'rgba(96, 165, 250, 0.75)';
+                    ctx.beginPath(); ctx.arc(p.x, p.y, 2.5, 0, Math.PI*2); ctx.fill();
+                    for (let j = i + 1; j < pts.length; j++) {
+                        const d = Math.hypot(p.x - pts[j].x, p.y - pts[j].y);
+                        if (d < 130) {
+                            ctx.strokeStyle = 'rgba(96, 165, 250, ' + (1 - d / 130) + ')';
+                            ctx.lineWidth = 0.6;
+                            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(pts[j].x, pts[j].y); ctx.stroke();
+                        }
+                    }
+                });
+                requestAnimationFrame(anim);
+            }
+            anim();
+        })();
+    </script>
+</body>
+</html>

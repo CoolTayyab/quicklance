@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="prose">
+    <h1>About QuickLance</h1>
+    <p>QuickLance is a small, free toolkit for freelancers. It helps with two jobs that every freelancer does again and again: writing a proposal to win the work, and sending an invoice to get paid for it.</p>
+
+    <h2>Why QuickLance exists</h2>
+    <p>Many freelancers, especially people starting out on Fiverr, Upwork or with their first direct clients, send invoices as a plain chat message and write every proposal from a blank page. That costs time and can look unprofessional to clients. Paid invoicing software is often more than a beginner needs, and many tools only support a few currencies.</p>
+    <p>QuickLance keeps it simple: open the page, fill in a short form and get a clean result. There is no account, no subscription and nothing to install.</p>
+
+    <h2>What you can do here</h2>
+    <ul>
+        <li><strong><a href="{{ url_for('invoice_page') }}">Invoice Generator</a></strong>: add your details, your client, itemised services, discount and tax, and choose from 10 currencies including PKR, USD, EUR, GBP, AED, SAR and INR. Add payment details such as bank transfer / IBAN, JazzCash / EasyPaisa, Payoneer, Wise or PayPal, then print or save the invoice as a PDF.</li>
+        <li><strong><a href="{{ url_for('proposal_page') }}">Proposal Writer</a></strong>: enter the project, your skills, delivery time and budget, pick a professional, friendly or bold tone, and get a draft proposal to edit and send.</li>
+        <li><strong><a href="{{ url_for('blog_index') }}">Blog</a></strong>: practical guides on invoicing, proposals, pricing and getting paid.</li>
+    </ul>
+
+    <h2>Who makes it</h2>
+    <p>QuickLance is designed, built and maintained by <strong>Tayyab Abid</strong>, a freelance developer who builds web tools with Python and Flask. The guides on the blog are written to be practical and honest: where a fee, rule or tax depends on your country or a platform's current policy, the article tells you to check the official source rather than guessing.</p>
+
+    <h2>How we treat your data</h2>
+    <p>Invoice and proposal details are used only to build your document and are not saved on our server. Your optional logo stays in your own browser. Read the <a href="{{ url_for('privacy') }}">privacy policy</a> for the full details.</p>
+
+    <h2>Get in touch</h2>
+    <p>Found a bug, want a new currency or have an idea for an article? <a href="{{ url_for('contact') }}">Contact us</a>. We read every message.</p>
+</article>
+{% endblock %}

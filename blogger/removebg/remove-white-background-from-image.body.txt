@@ -1,0 +1,73 @@
+<p>To remove a white background from an image, upload it to our <a href="https://removebgfromimagefree.blogspot.com/p/remove-background-from-image-free-no.html">free background remover</a>, check that the white area has gone, adjust the cut-off slider if a white halo remains, and download the result as a transparent PNG. If you want a different colour instead of white, use the colour fill option before you download. The image is processed in your browser and is not uploaded to a server.</p>
+<p>White backgrounds come up all the time: logos saved as JPG, scanned signatures, product photos taken on white paper, and stock images. This guide explains how to deal with each one and how to fix the tricky cases.</p>
+
+<h2>Where white backgrounds cause problems</h2>
+<p>A white background looks fine on a white page. The trouble starts when you place the image somewhere else.</p>
+<ul>
+<li><strong>Logos:</strong> a logo saved as a JPG shows a white box when you put it on a coloured banner, T-shirt design or dark website header.</li>
+<li><strong>Signatures:</strong> a signature photographed on paper shows the paper's off-white colour and any shadows when you add it to a document.</li>
+<li><strong>Product photos:</strong> a product shot on white paper may look grey or uneven, because paper rarely photographs as pure white.</li>
+<li><strong>Icons and clip art:</strong> downloaded icons often come with a white square that clashes with your slide or poster.</li>
+</ul>
+<p>Removing the white leaves only the subject, which you can then place on any colour.</p>
+
+<h2>Step-by-step: remove a white background</h2>
+<ol>
+<li><strong>Open the tool.</strong> Go to the <a href="https://removebgfromimagefree.blogspot.com/p/remove-background-from-image-free-no.html">Remove BG tool page</a> and let the AI model load.</li>
+<li><strong>Upload your image.</strong> Use the largest, sharpest version of the file you have.</li>
+<li><strong>Look at the preview.</strong> The white area should be replaced by the transparent checkerboard.</li>
+<li><strong>Check for a white halo.</strong> Zoom in on the edges. A thin white line around the subject is the most common issue with white backgrounds.</li>
+<li><strong>Raise the cut-off slightly</strong> to clear the halo. If parts of the subject start to disappear, move it back a little.</li>
+<li><strong>Set the softness.</strong> Keep it low for logos, text and signatures so the edges stay crisp. Raise it a little for people or soft objects.</li>
+<li><strong>Choose transparent or a new colour.</strong> Leave it transparent, or pick a colour fill. Use the custom colour picker to match a brand colour.</li>
+<li><strong>Trim</strong> to remove the empty space, especially for logos and signatures.</li>
+<li><strong>Download the PNG.</strong></li>
+</ol>
+
+<h2>Recommended settings by image type</h2>
+<p>These are starting points, not fixed rules. Every image is different, so watch the preview as you adjust.</p>
+<table>
+<thead>
+<tr><th>Image type</th><th>Cut-off</th><th>Softness</th><th>Trim</th><th>Background</th></tr>
+</thead>
+<tbody>
+<tr><td>Logo or icon</td><td>Slightly higher to clear the halo</td><td>Low, for sharp edges</td><td>On</td><td>Transparent</td></tr>
+<tr><td>Scanned or photographed signature</td><td>Higher, to remove paper texture and shadow</td><td>Low</td><td>On</td><td>Transparent</td></tr>
+<tr><td>Product on white paper</td><td>Medium</td><td>Low to medium</td><td>Optional</td><td>Transparent or a clean colour</td></tr>
+<tr><td>Person against a white wall</td><td>Medium, lower if hair is lost</td><td>Medium</td><td>Optional</td><td>Transparent or colour</td></tr>
+</tbody>
+</table>
+
+<h2>Swapping white for a different colour</h2>
+<p>Sometimes you do not want transparency at all. You just want a different background. The colour fill option handles this in one step.</p>
+<h3>Light grey for product listings</h3>
+<p>Some sellers prefer a very light grey instead of pure white so white packaging does not blend into the page. Others are required to use pure white. Marketplaces such as Daraz and Amazon-style stores set their own image rules, so check the seller guidelines before you choose.</p>
+<h3>Brand colour for social posts</h3>
+<p>Use the custom colour picker to place your product or logo on your brand colour. This keeps your Instagram or Facebook posts consistent without needing a design app.</p>
+<h3>Blue or white for forms</h3>
+<p>Some job and exam application forms ask for a specific background colour on photos. Requirements differ between organisations, so always follow the official instructions on the form you are filling in.</p>
+<p>If you need the image to stay see-through instead, read our guide on <a href="https://removebgfromimagefree.blogspot.com/2026/12/how-to-make-transparent-background.html">how to make a transparent background image</a>, which also explains why PNG must be kept as PNG.</p>
+
+<h2>Troubleshooting white background removal</h2>
+<h3>White product on a white background</h3>
+<p>This is the hardest case. A white mug, white sneaker or white box on white paper gives the AI very little contrast to find the edge, so parts of the product may be removed with the background. Try lowering the cut-off so less is removed. If the result is still poor, the most reliable fix is to retake the photo on a darker or coloured surface, such as a navy cloth or a wooden table. Then remove that background and fill it with white if you need a white result.</p>
+<h3>White areas inside a logo disappear</h3>
+<p>If your logo has white letters or white shapes inside it, they may be removed along with the background. Lower the cut-off and check the preview. If the inner white parts are still lost, fill the background with a colour so the white elements stay visible, or ask the designer for the original logo file, which may already be transparent.</p>
+<h3>Grey shadows from a scanned signature</h3>
+<p>Phone photos of paper often have a soft shadow from your hand or phone. Raise the cut-off to clear light grey areas. For best results, photograph the signature in bright, even daylight with the phone held directly above the paper.</p>
+<h3>Shadows under a product</h3>
+<p>Product photos on white often have a grey shadow beneath the item. A raised cut-off may clear a light shadow. A strong shadow is better fixed by retaking the photo with light from two sides.</p>
+<h3>Hair against a white wall</h3>
+<p>Light-coloured or fine hair can blend into a white wall. Lower the cut-off to keep the strands and raise the softness a little. For more tips on people and hair, see our main guide on <a href="https://removebgfromimagefree.blogspot.com/2026/12/how-to-remove-background-from-image.html">how to remove the background from an image</a>.</p>
+<h3>Jagged edges on small images</h3>
+<p>Small logos copied from websites or images forwarded many times on WhatsApp have lost detail. The tool cannot restore it. Use the original or largest version of the file you can find.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Can I remove white from a JPG logo?</h3>
+<p>Yes. Upload the JPG, remove the white background, and download the result as a PNG. The new PNG can keep the transparent area, which the original JPG could not.</p>
+<h3>Why is there still a thin white line around my image?</h3>
+<p>That is a halo left from the white background. Raise the cut-off slightly and keep the softness low, then check the edges again.</p>
+<h3>Can I replace the white with another colour?</h3>
+<p>Yes. Choose a colour fill, or use the custom colour picker for an exact shade, before downloading.</p>
+<h3>Is my file sent to a server?</h3>
+<p>No. The background removal happens in your browser on your own device.</p>

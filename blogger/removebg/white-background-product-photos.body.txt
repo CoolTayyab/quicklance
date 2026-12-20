@@ -1,0 +1,94 @@
+<p>To make a white background product photo, take a sharp, well-lit picture of your product, open the <a href="https://removebgfromimagefree.blogspot.com/p/remove-background-from-image-free-no.html">free background remover</a>, remove the background, choose a white colour fill and download the PNG. You do not need a studio or paid software. Good light when you shoot does most of the work.</p>
+<p>This guide covers a simple home setup, the editing steps, marketplace considerations and fixes for common problems.</p>
+
+<h2>Why white backgrounds work for product photos</h2>
+<p>A plain white background keeps attention on the product. It also makes a shop page look tidy, because every listing has the same clean look. Some marketplaces ask for a white or plain background on the main product image, while others are more flexible.</p>
+<p>White backgrounds help in other ways too:</p>
+<ul>
+<li><strong>Consistency:</strong> photos taken on different days and in different rooms look like one set.</li>
+<li><strong>Reuse:</strong> the same image works on your store, Facebook or Instagram posts, WhatsApp catalogues and printed flyers.</li>
+<li><strong>Clarity:</strong> buyers see the shape, colour and details without distractions.</li>
+</ul>
+<blockquote><strong>Check the rules first:</strong> marketplace photo rules differ. Daraz, Amazon-style marketplaces, Etsy-style shops and others each publish their own guidelines for main images, size, background colour, watermarks and text. These rules can change. Read the seller guidelines for your marketplace before you upload.</blockquote>
+
+<h2>How to shoot product photos at home</h2>
+<p>You can get good results with a phone and a few household items. The aim is a sharp photo with even light and a clear outline.</p>
+<h3>Light</h3>
+<ul>
+<li>Place the product near a large window during the day. Soft daylight is free and flattering.</li>
+<li>Avoid direct, harsh sunlight. It creates hard shadows and bright reflections.</li>
+<li>Put a white sheet of paper or foam board opposite the window to bounce light into the shadows.</li>
+<li>Turn off ceiling lights if they give a yellow or mixed colour cast.</li>
+</ul>
+<h3>Background and setup</h3>
+<ul>
+<li>Use a plain sheet of paper, card or fabric behind the product. A curved sheet that runs from the wall down to the table (a "sweep") avoids a visible line.</li>
+<li>Choose a background colour that contrasts with the product. A dark product on light paper, or a light product on a darker sheet, is easier for the AI to separate.</li>
+<li>Keep the background clear of other objects, wires and clutter.</li>
+</ul>
+<h3>Camera</h3>
+<ul>
+<li>Clean your phone lens. A smudge makes the whole photo soft.</li>
+<li>Rest the phone on a stack of books or a small tripod to avoid blur.</li>
+<li>Tap the product on screen to focus, and lower the exposure slightly if white areas look washed out.</li>
+<li>Take several angles: front, back, side, close-up of details and one photo showing size, such as the product in a hand.</li>
+</ul>
+
+<h2>Step-by-step: edit to a white background</h2>
+<ol>
+<li><strong>Open the tool.</strong> Visit the <a href="https://removebgfromimagefree.blogspot.com/p/remove-background-from-image-free-no.html">Remove BG tool page</a>. It works in a phone or desktop browser.</li>
+<li><strong>Upload your product photo.</strong> The AI model runs in your browser, so the image stays on your device.</li>
+<li><strong>Let it remove the background.</strong> You will see the product on a transparent checkerboard.</li>
+<li><strong>Choose a white fill.</strong> Switch to a colour fill and select white. If you want a pure white, use the custom colour picker and set it to #FFFFFF.</li>
+<li><strong>Clean the edges.</strong> Raise the edge cut-off slider if a faint outline of the old background remains. Use edge softness to stop the edges looking jagged.</li>
+<li><strong>Trim the empty space.</strong> Use the trim option to crop close to the product. You can add even margins later in another editor if your marketplace asks for a set amount of space around the product.</li>
+<li><strong>Download the PNG.</strong> Open it at full size and check the edges before uploading to your store.</li>
+</ol>
+<p>Want a transparent version too? Keep the background transparent and download a second copy. A transparent PNG is handy for banners and social posts. Our guide on <a href="https://removebgfromimagefree.blogspot.com/2026/12/how-to-make-transparent-background.html">making a transparent background</a> explains how.</p>
+
+<h2>Which products work best</h2>
+<p>The tool works best on clear subjects with defined edges. Some products need more care.</p>
+<table>
+<thead>
+<tr><th>Product type</th><th>How well it usually works</th><th>Tip</th></tr>
+</thead>
+<tbody>
+<tr><td>Shoes, bags, boxes, bottles (opaque)</td><td>Usually clean</td><td>Use a contrasting background and even light.</td></tr>
+<tr><td>Clothing laid flat or on a hanger</td><td>Usually good</td><td>Iron the item first and keep the hanger simple.</td></tr>
+<tr><td>Jewellery and small items</td><td>Can be tricky</td><td>Shoot close and sharp. Thin chains may need touch-ups.</td></tr>
+<tr><td>Glass, clear plastic, liquids</td><td>Often needs work</td><td>See-through areas may be removed. Shoot against a plain white background so less editing is needed.</td></tr>
+<tr><td>White products</td><td>Can be tricky</td><td>Shoot on a darker background so the outline is clear, then fill with white.</td></tr>
+<tr><td>Furry or fluffy items</td><td>Edges may be rough</td><td>Adjust edge softness and accept some manual cleanup.</td></tr>
+</tbody>
+</table>
+
+<h2>Troubleshooting common problems</h2>
+<h3>The product looks like it is floating</h3>
+<p>Removing the background also removes the natural shadow. That is normal. Many white background product photos look this way. If you prefer a shadow, add a soft one in a photo editor after downloading.</p>
+<h3>A white product disappears into the white background</h3>
+<p>Choose a very light grey with the custom colour picker instead of pure white, or check your marketplace rules to see if a light grey is acceptable. Shooting white items on a darker sheet also gives a cleaner cut-out.</p>
+<h3>Parts of the product were removed</h3>
+<p>Lower the edge cut-off slider. If holes remain, the product colour is probably too close to the background colour. Reshoot on a contrasting sheet.</p>
+<h3>Colours look different from the real product</h3>
+<p>Changing the background does not fix colour casts from the original photo. Shoot in daylight and turn off coloured room lights. Accurate colours reduce returns and complaints.</p>
+<p>If your photo already has a white background and you want to remove it instead, read <a href="https://removebgfromimagefree.blogspot.com/2026/12/remove-white-background-from-image.html">how to remove a white background from an image</a>.</p>
+
+<h2>A quick checklist before you upload</h2>
+<ul>
+<li>The product is sharp and fills most of the frame.</li>
+<li>Edges are clean when you zoom in.</li>
+<li>Colours match the real product.</li>
+<li>The image meets your marketplace's size, format and background rules.</li>
+<li>All photos in the listing have the same background and similar framing.</li>
+</ul>
+<p>The tool downloads PNG files. If your store prefers JPG or has a size limit, convert or compress the image before uploading.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Do I need a light box or studio lights?</h3>
+<p>No. A window with soft daylight and a white sheet to bounce light is enough for most small products. A light box can help, but it is optional.</p>
+<h3>Is pure white required for marketplace main images?</h3>
+<p>It depends on the marketplace and category. Some ask for a pure white background, others allow plain light colours. Check the official seller guidelines for your store.</p>
+<h3>Are my product photos uploaded anywhere?</h3>
+<p>No. The background removal runs in your browser, so the photo is processed on your device.</p>
+<h3>Can I edit many product photos quickly?</h3>
+<p>You process one photo at a time, but each one takes only a short time once the model has loaded. Shooting all products with the same setup makes editing faster and more consistent.</p>

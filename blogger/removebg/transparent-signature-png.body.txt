@@ -1,0 +1,90 @@
+<p>To make a transparent signature PNG, sign on plain white paper, take a clear photo in good light, open the <a href="https://removebgfromimagefree.blogspot.com/p/remove-background-from-image-free-no.html">free background remover</a>, keep the background transparent, use the edge cut-off slider to clean the ink edges, trim the empty space and download the PNG. You can then place the signature on documents without a white box around it.</p>
+<p>This guide walks through each step, explains how to get crisp ink lines and shows how to use the file in common document apps.</p>
+
+<h2>What a transparent signature PNG is useful for</h2>
+<p>A transparent PNG keeps only the ink and removes the paper. When you place it on a page, the document shows through around the strokes. That makes it look much cleaner than a photo of paper pasted onto a page.</p>
+<p>People commonly use one for:</p>
+<ul>
+<li>Signing letters, invoices and quotations they create themselves.</li>
+<li>Adding a signature to an email footer or a personal letterhead.</li>
+<li>Filling in forms that allow a scanned or image signature.</li>
+<li>Signing certificates or documents for a small business or club they run.</li>
+</ul>
+<blockquote><strong>Responsible use:</strong> only create and use an image of your own signature. Never copy or use another person's signature without their clear permission. Also note that some organisations, banks and government offices do not accept image signatures and may require a handwritten or certified digital signature. Check their instructions first.</blockquote>
+
+<h2>Step 1: Sign on the right paper with the right pen</h2>
+<p>A clean starting image makes everything easier. Before you take the photo:</p>
+<ul>
+<li><strong>Use plain white paper.</strong> Avoid lined, squared or coloured paper. Lines can be kept as part of the signature.</li>
+<li><strong>Use a dark pen.</strong> A black or dark blue gel or felt-tip pen gives solid lines. Light ballpoint strokes can look faint and broken.</li>
+<li><strong>Sign a little larger than usual.</strong> A bigger signature keeps more detail, and you can shrink it later.</li>
+<li><strong>Sign a few times.</strong> Pick the neatest one to photograph.</li>
+</ul>
+
+<h2>Step 2: Take a clear photo</h2>
+<p>Lighting matters more than the phone you use.</p>
+<ul>
+<li>Place the paper on a flat surface near a window during the day.</li>
+<li>Avoid your own shadow or the phone's shadow falling across the paper. Shoot slightly from the side if needed.</li>
+<li>Hold the phone parallel to the paper so the signature is not stretched.</li>
+<li>Turn off the flash. It often creates a bright spot and glare on shiny ink.</li>
+<li>Tap the signature to focus and make sure the photo is sharp before you continue.</li>
+<li>Get close enough that the signature fills a good part of the frame.</li>
+</ul>
+<p>A scanned copy works too, if you have a scanner. Scans usually have very even light.</p>
+
+<h2>Step 3: Remove the paper background</h2>
+<ol>
+<li><strong>Open the tool.</strong> Go to the <a href="https://removebgfromimagefree.blogspot.com/p/remove-background-from-image-free-no.html">Remove BG tool page</a>.</li>
+<li><strong>Upload the photo of your signature.</strong> The AI model runs in your browser, so your signature image is not uploaded to a server. This matters for a sensitive image like a signature.</li>
+<li><strong>Keep the background transparent.</strong> Do not choose a colour fill. You want only the ink to remain.</li>
+<li><strong>Adjust the edge cut-off slider.</strong> Raise it to remove grey paper areas and faint shadows. Lower it if thin parts of your strokes start to disappear. Make small changes and check each time.</li>
+<li><strong>Adjust edge softness.</strong> A little softness keeps the ink edges smooth. Too much can make thin strokes look blurry.</li>
+<li><strong>Use trim.</strong> The trim option crops away the empty transparent space so the file is just the signature. This makes it much easier to place and resize in documents.</li>
+<li><strong>Download the PNG.</strong> PNG keeps transparency, so the background stays clear.</li>
+</ol>
+<p>Signatures are thin lines rather than a single solid subject, so results can vary. If the AI keeps too much paper or drops parts of the ink, try a clearer photo with more contrast. Our guide on <a href="https://removebgfromimagefree.blogspot.com/2026/12/remove-white-background-from-image.html">removing a white background from an image</a> has more tips for white paper and white backgrounds.</p>
+
+<h3>Check the result before you use it</h3>
+<p>Before using the signature, check it properly:</p>
+<ul>
+<li>Open the PNG and view it on both a white and a dark background. Leftover grey patches show clearly on dark backgrounds.</li>
+<li>Zoom in to check that thin strokes, dots and loops are complete.</li>
+<li>Make sure there is no shadow, paper edge or line from the page left in the image.</li>
+</ul>
+<p>If something looks wrong, go back and adjust the edge cut-off slider, or retake the photo with better light.</p>
+
+<h2>Step 4: Use the signature in documents</h2>
+<p>Most document and PDF apps let you insert an image. The exact menus differ between apps and versions, but the general idea is the same.</p>
+<table>
+<thead>
+<tr><th>Where</th><th>General approach</th><th>Tip</th></tr>
+</thead>
+<tbody>
+<tr><td>Word processors (such as Microsoft Word or Google Docs)</td><td>Insert the PNG as an image, then resize it</td><td>Set the image to float in front of text so you can place it on the signature line.</td></tr>
+<tr><td>PDF editors and signing apps</td><td>Many have an option to add a signature or image</td><td>Use the app's own signature feature if it accepts an image file.</td></tr>
+<tr><td>Email signatures</td><td>Add the image in your email settings</td><td>Keep it small so it does not dominate the email.</td></tr>
+<tr><td>Phone document apps</td><td>Insert or paste the image</td><td>Save the PNG to your device first so it is easy to find.</td></tr>
+</tbody>
+</table>
+<p>Resize by dragging a corner handle so the signature keeps its shape. Do not stretch it from the side.</p>
+
+<h2>Keep your signature file safe</h2>
+<p>A signature image is personal. Treat it like any private document:</p>
+<ul>
+<li>Store it in a private folder, not on a shared computer desktop.</li>
+<li>Do not post it publicly on social media or websites.</li>
+<li>Prefer sending signed documents as PDFs rather than sending the signature file itself.</li>
+<li>Delete old copies you no longer need.</li>
+</ul>
+<p>The same steps work for logos and stamps. See <a href="https://removebgfromimagefree.blogspot.com/2026/12/how-to-make-transparent-background.html">how to make a transparent background</a> for more on transparent images in general.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Why is there still a grey box around my signature?</h3>
+<p>The paper was probably in shadow or unevenly lit. Raise the edge cut-off slider a little, or retake the photo in brighter, even light.</p>
+<h3>Why should I save it as PNG and not JPG?</h3>
+<p>JPG does not support transparency, so the background would turn solid again. PNG keeps the transparent area around the ink.</p>
+<h3>Is my signature photo uploaded anywhere?</h3>
+<p>No. The background removal runs in your browser, so the image is processed on your own device.</p>
+<h3>Is an image signature legally valid?</h3>
+<p>It depends on the country, the organisation and the type of document. Some accept image signatures and others require handwritten or certified digital signatures. Check with the organisation that asked for the signature.</p>

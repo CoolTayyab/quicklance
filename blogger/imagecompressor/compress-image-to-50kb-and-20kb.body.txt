@@ -1,0 +1,85 @@
+<p>To get a photo under 50KB or 20KB, first resize it to a smaller width and height, then compress it with a lower quality setting until the file size fits the limit. Most phone photos are several megabytes, so resizing does most of the work and compression finishes the job. This guide shows the exact steps for passport-style photos and signatures on job, exam and admission forms.</p>
+
+<h2>Check the form's official rules first</h2>
+<p>Every form has its own rules. One job portal may ask for a photo under 50KB, an exam board may want 20KB to 50KB, and a university may set a minimum size as well as a maximum. Some also fix the pixel size, the background colour or the file type.</p>
+<p>Before you start, open the official instructions for your form and write down these four things:</p>
+<ul>
+<li><strong>Maximum file size</strong> (for example, 50KB for the photo and 20KB for the signature).</li>
+<li><strong>Minimum file size</strong>, if one is given. Some portals reject files that are too small.</li>
+<li><strong>Pixel dimensions</strong>, if listed (for example, a width and height in pixels).</li>
+<li><strong>File type</strong>, usually JPG or JPEG.</li>
+</ul>
+<p>The numbers in this article are examples only. Always follow what your form says, because it is the form that accepts or rejects your upload.</p>
+
+<h2>Why resizing comes before compressing</h2>
+<p>File size depends mostly on two things: how many pixels the image has and how much detail is kept in each one. A phone photo might be 4000 by 3000 pixels. A form photo box on screen is often a few hundred pixels wide. All those extra pixels add kilobytes that nobody will ever see.</p>
+<p>If you only lower the quality on a huge photo, you may have to drop it so far that faces look blocky. If you resize first, you can keep a higher quality setting and still get under the limit. That is the main trick for small targets like 20KB.</p>
+<h3>How to resize on a phone or computer</h3>
+<ul>
+<li><strong>Android or iPhone:</strong> open the photo in your gallery's edit mode and crop it. Cropping to just the face and shoulders removes many pixels. Some gallery apps also have a resize option.</li>
+<li><strong>Windows:</strong> open the photo in Paint, click <strong>Resize</strong>, choose <strong>Pixels</strong>, keep "Maintain aspect ratio" ticked and type a smaller width. Then use <strong>File &gt; Save as &gt; JPEG picture</strong>.</li>
+<li><strong>Mac:</strong> open the photo in Preview, go to <strong>Tools &gt; Adjust Size</strong>, enter a smaller width and export as JPEG.</li>
+</ul>
+<p>If your form lists exact pixel dimensions, use those. If it does not, a width of a few hundred pixels is usually enough for a passport-style photo. Treat that as a starting point, not a rule.</p>
+
+<h2>Step by step: compress a photo to 50KB</h2>
+<p>Once the photo is cropped and resized, use the free image compressor on our <a href="https://imagecompressorhubspro.blogspot.com/p/full-tools-page-header-intro-3-tools.html">tools page</a>. It runs in your browser, so your photo is not uploaded to a server. That matters when you are handling ID-style pictures.</p>
+<ol>
+<li>Open the tools page and go to the <strong>Image Compressor</strong>.</li>
+<li>Select your resized photo. The tool accepts JPG/JPEG, PNG, WEBP and GIF.</li>
+<li>Leave the <strong>quality slider</strong> at the default of 70% and compress.</li>
+<li>Check the new file size. If it is under 50KB and the face still looks clear, download it and you are done.</li>
+<li>If it is still over 50KB, move the slider down a little, for example to 60%, and try again.</li>
+<li>Keep lowering in small steps until the file fits. Stop before the face starts to look blotchy.</li>
+<li>Download the final file and open it once to check it before uploading.</li>
+</ol>
+<p>There is no "target KB" box in this tool. You reach the size by adjusting the quality slider, which also lets you see the trade-off between size and clarity at each step.</p>
+
+<h2>Step by step: compress a signature to 20KB</h2>
+<p>Signatures are easier to shrink than photos because they are mostly plain background with a few dark lines. The key is a clean scan or photo.</p>
+<ol>
+<li>Sign on plain white paper with a dark blue or black pen. Use the pen type your form asks for, if it says.</li>
+<li>Take the photo in good daylight, straight from above, with no shadow from your phone or hand.</li>
+<li>Crop tightly around the signature so there is only a small white margin.</li>
+<li>Resize it to a small width. Signature boxes on forms are usually wide and short, so check any dimensions the form gives.</li>
+<li>Save it as JPG if the form asks for JPG.</li>
+<li>Open the Image Compressor, select the file and compress at 70%. Lower the quality slider step by step until the file is under 20KB.</li>
+<li>Zoom in on the result. The lines should be clear and readable, not broken or smudged.</li>
+</ol>
+
+<h2>Common problems and how to fix them</h2>
+<table>
+<thead>
+<tr><th>Problem</th><th>Likely cause</th><th>What to try</th></tr>
+</thead>
+<tbody>
+<tr><td>Still too big even at low quality</td><td>The image has too many pixels</td><td>Crop and resize to a smaller width first, then compress again</td></tr>
+<tr><td>Photo looks blocky or blurry</td><td>Quality set too low on a large image</td><td>Resize smaller and use a higher quality setting instead</td></tr>
+<tr><td>Form says "file too small"</td><td>The form has a minimum size</td><td>Raise the quality slider or use a slightly larger width</td></tr>
+<tr><td>Form rejects the file type</td><td>The file is PNG, WEBP or HEIC</td><td>Save or export it as JPG in Paint, Preview or your phone editor</td></tr>
+<tr><td>PNG barely gets smaller</td><td>PNG is a lossless format</td><td>Save as JPG first. Photos usually shrink much more as JPG</td></tr>
+<tr><td>Signature looks grey or dirty</td><td>Poor lighting or shadow</td><td>Retake the photo in daylight on clean white paper</td></tr>
+</tbody>
+</table>
+<p>If you want to understand the quality setting in more depth, read our guide on how to <a href="https://imagecompressorhubspro.blogspot.com/2026/12/reduce-image-file-size-without-losing-quality.html">reduce image file size without losing visible quality</a>.</p>
+
+<h2>Tips for a photo that gets accepted</h2>
+<ul>
+<li><strong>Use a plain background</strong> if the form asks for one. Many forms want white or a light colour.</li>
+<li><strong>Face the camera directly</strong> with even light on both sides of your face.</li>
+<li><strong>Do not use filters or beauty effects.</strong> They can make a photo look unlike you.</li>
+<li><strong>Keep a copy of the original.</strong> Always compress a copy so you can start again if the result is too soft.</li>
+<li><strong>Name files clearly</strong>, such as "photo.jpg" and "signature.jpg", so you do not upload the wrong one.</li>
+<li><strong>Preview after uploading.</strong> Most portals show a preview. If your face or signature is cut off, fix it before you submit.</li>
+</ul>
+<p>Need a bigger limit, such as for a CV or a document scan? Our guide on how to <a href="https://imagecompressorhubspro.blogspot.com/2026/12/compress-image-to-100kb-online.html">compress an image to 100KB</a> uses the same steps.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Can I compress a photo to exactly 50KB?</h3>
+<p>Not to an exact number with this tool, because there is no target KB box. You lower the quality slider until the file is under the limit. Forms ask for a maximum, so 45KB or 48KB is fine unless your form also sets a minimum.</p>
+<h3>Why is my photo still over 20KB at 10% quality?</h3>
+<p>The image still has too many pixels. Crop it to the face and shoulders and resize it to a smaller width, then compress again. You will usually reach the limit at a much higher quality.</p>
+<h3>Is it safe to compress my ID photo online?</h3>
+<p>Our compressor works inside your browser and does not upload your image to a server. Even so, only use photos you are comfortable handling on that device, and delete copies you no longer need.</p>
+<h3>Which format should I use for form uploads?</h3>
+<p>Use whatever the form asks for. Most job, exam and admission portals ask for JPG or JPEG, which also compresses photos well.</p>

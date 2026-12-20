@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="prose">
+    <h1>Contact QuickLance</h1>
+    <p>We are happy to hear from you. The quickest way to reach us is by email:</p>
+    <p class="contact-email"><a href="mailto:{{ contact_email }}">{{ contact_email }}</a></p>
+    <p>We usually reply within 2 working days.</p>
+
+    <h2>What you can write to us about</h2>
+    <ul>
+        <li><strong>Bug reports</strong>: tell us which tool you used, what you entered (leave out private details) and what went wrong. A screenshot helps.</li>
+        <li><strong>Feature requests</strong>: a new currency, payment method or proposal tone you would like to see.</li>
+        <li><strong>Article ideas and corrections</strong>: if something in a blog post is out of date or unclear, let us know and we will fix it.</li>
+        <li><strong>Privacy questions</strong>: anything about how we handle data. See also our <a href="{{ url_for('privacy') }}">privacy policy</a>.</li>
+        <li><strong>Business and partnerships</strong>.</li>
+    </ul>
+
+    <h2>Please do not send</h2>
+    <p>Do not email passwords, full card numbers or bank login details. We will never ask for them.</p>
+</article>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block schema %}
+    <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "Blog", "name": "QuickLance Blog", "url": "{{ site }}/blog",
+     "description": {{ seo.description|tojson }},
+     "blogPost": [{% for p in posts %}{"@type": "BlogPosting", "headline": {{ p.title|tojson }}, "url": "{{ site }}{{ p.path }}", "datePublished": "{{ p.date }}"}{% if not loop.last %},{% endif %}{% endfor %}]}
+    </script>
+{% endblock %}
+{% block content %}
+<header class="page-hero">
+    <h1>Freelancer Blog</h1>
+    <p>Practical guides on invoicing, proposals, pricing and getting paid, written for freelancers on Fiverr, Upwork and with direct clients.</p>
+</header>
+<section class="post-grid">
+    {% for p in posts %}
+    <a class="post-card" href="{{ p.path }}">
+        <span class="post-cat">{{ p.category }}</span>
+        <h2>{{ p.title }}</h2>
+        <p>{{ p.description }}</p>
+        <span class="post-meta">{{ p.date_human }} &bull; {{ p.minutes }} min read</span>
+    </a>
+    {% else %}
+    <p class="prose">No articles yet.</p>
+    {% endfor %}
+</section>
+{% endblock %}

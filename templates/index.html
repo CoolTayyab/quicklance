@@ -1,0 +1,346 @@
+{% extends "base.html" %}
+{% block schema %}
+    <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "WebApplication", "name": {{ seo.title|tojson }},
+     "url": "{{ site }}{{ seo.path }}", "description": {{ seo.description|tojson }},
+     "applicationCategory": "BusinessApplication", "operatingSystem": "Any",
+     "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}
+    </script>
+{% endblock %}
+{% block content %}
+        <header class="no-print">
+            <div style="display: inline-flex; align-items: center; gap: 14px; justify-content: center;">
+                <svg width="46" height="46" viewBox="0 0 100 100" aria-hidden="true">
+                    <rect width="100" height="100" rx="22" fill="#2563eb" stroke="#93c5fd" stroke-width="4"/>
+                    <path d="M55 15 L25 55 H50 L45 85 L75 45 H50 Z" fill="#facc15"/>
+                </svg>
+                <h1>{{ seo.h1 }}</h1>
+            </div>
+            <p>Free invoice generator and proposal writer for freelancers. No signup, nothing to install.</p>
+            <div class="live-badge">
+                <span class="live-dot"></span>
+                <span>100% free &bull; 10 currencies &bull; Save as PDF</span>
+            </div>
+
+        </header>
+
+        <div class="tabs no-print">
+            <button type="button" id="btn-invoice" class="tab-btn {% if active_tab == 'invoice' %}active{% endif %}" onclick="switchTab('invoice'); history.pushState(null, '', '/invoice-generator');">Invoice Generator</button>
+            <button type="button" id="btn-proposal" class="tab-btn {% if active_tab == 'proposal' %}active{% endif %}" onclick="switchTab('proposal'); history.pushState(null, '', '/proposal-writer');">Proposal Writer</button>
+        </div>
+
+        <div id="tab-invoice" class="{% if active_tab != 'invoice' %}hidden{% endif %}">
+            <div class="guide-box no-print">
+                <h3>How to Use the Invoice Generator:</h3>
+                <ol class="guide-list">
+                    <li>Enter your name, optional brand logo, client details, and itemized services.</li>
+                    <li>Select your currency and preferred payment method, then click <strong>Generate Professional Invoice</strong> to export as PDF or click <strong>Edit Details</strong> to modify.</li>
+                    <li>Need to pitch a client first? Click the <strong>Proposal Writer</strong> tab above.</li>
+                </ol>
+            </div>
+
+            <div class="grid-layout">
+                <div class="card no-print" id="invoice-form-card">
+                    <h2>Invoice Details</h2>
+                    <form method="POST">
+                        <input type="hidden" name="form_type" value="invoice">
+                        <div class="row-2">
+                            <div><label>Your Name / Studio</label><input type="text" name="freelancer_name" required value="{{ form_data.freelancer_name or '' }}" placeholder="Tayyab Abid"></div>
+                            <div><label>Your Email</label><input type="email" name="freelancer_email" value="{{ form_data.freelancer_email or '' }}" placeholder="tayyab@example.com"></div>
+                        </div>
+                        <div class="row-3">
+                            <div><label>Client Name</label><input type="text" name="client_name" required value="{{ form_data.client_name or '' }}" placeholder="Muneeb"></div>
+                            <div><label>Due Date</label><input type="date" name="due_date" value="{{ form_data.due_date or '' }}"></div>
+                            <div><label>Currency</label>
+                                <select name="currency">
+                                    {% for curr in ['PKR', 'USD ($)', 'EUR (€)', 'GBP (£)', 'AED', 'SAR', 'CAD ($)', 'AUD ($)', 'INR (₹)', 'QAR'] %}
+                                    <option value="{{ curr }}" {% if form_data.currency == curr %}selected{% endif %}>{{ curr }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row-2">
+                            <div>
+                                <label>Payment Method</label>
+                                <select name="payment_method">
+                                    <option value="Bank Transfer / IBAN" {% if form_data.payment_method == 'Bank Transfer / IBAN' %}selected{% endif %}>Bank Transfer / IBAN</option>
+                                    <option value="JazzCash / EasyPaisa" {% if form_data.payment_method == 'JazzCash / EasyPaisa' %}selected{% endif %}>JazzCash / EasyPaisa</option>
+                                    <option value="Payoneer" {% if form_data.payment_method == 'Payoneer' %}selected{% endif %}>Payoneer</option>
+                                    <option value="Wise" {% if form_data.payment_method == 'Wise' %}selected{% endif %}>Wise</option>
+                                    <option value="PayPal" {% if form_data.payment_method == 'PayPal' %}selected{% endif %}>PayPal</option>
+                                    <option value="Fiverr / Upwork Escrow" {% if form_data.payment_method == 'Fiverr / Upwork Escrow' %}selected{% endif %}>Fiverr / Upwork Escrow</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label>Account / Payment Details</label>
+                                <input type="text" name="payment_details" value="{{ form_data.payment_details or '' }}" placeholder="e.g. IBAN / JazzCash 0300-XXXXXXX">
+                            </div>
+                        </div>
+                        <div style="margin-bottom: 16px;">
+                            <label>Brand Logo (Optional)</label>
+                            <input type="file" id="logo-input" accept="image/*" onchange="previewLogo(event)">
+                        </div>
+                        <div style="margin-bottom: 16px;">
+                            <label>Services / Items</label>
+                            <div id="items-container">
+                                {% if form_data.raw_items %}
+                                    {% for item in form_data.raw_items %}
+                                    <div class="item-row">
+                                        <input type="text" name="description[]" required value="{{ item.description }}">
+                                        <input type="number" name="quantity[]" value="{{ item.quantity }}" min="1" required>
+                                        <input type="number" step="0.01" name="rate[]" value="{{ item.rate }}" required>
+                                        <button type="button" class="btn-del" onclick="removeItem(this)" title="Delete Item">🗑️</button>
+                                    </div>
+                                    {% endfor %}
+                                {% else %}
+                                    <div class="item-row">
+                                        <input type="text" name="description[]" required placeholder="Service description">
+                                        <input type="number" name="quantity[]" value="1" min="1" required placeholder="Qty">
+                                        <input type="number" step="0.01" name="rate[]" required placeholder="Rate">
+                                        <button type="button" class="btn-del" onclick="removeItem(this)" title="Delete Item">🗑️</button>
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <button type="button" onclick="addItem()" class="btn-add">+ Add Another Item</button>
+                        </div>
+                        <div class="row-2">
+                            <div><label>Discount % (Optional)</label><input type="number" step="0.1" name="discount" value="{{ form_data.discount or 0 }}"></div>
+                            <div><label>Tax % (Optional)</label><input type="number" step="0.1" name="tax" value="{{ form_data.tax or 0 }}"></div>
+                        </div>
+                        <button type="submit" class="btn-primary">Generate Professional Invoice</button>
+                    </form>
+                </div>
+                <div class="card" id="printable-invoice">
+                    {% if invoice %}
+                        <div class="inv-header">
+                            <div>
+                                <img id="invoice-logo-img" class="inv-logo" alt="Logo">
+                                <h2 class="inv-title" style="border:none; padding:0;">INVOICE</h2>
+                                <p class="inv-meta">#{{ invoice.invoice_no }} | Issued: {{ invoice.date }}</p>
+                                {% if invoice.due_date %}<p class="inv-meta"><strong>Due Date: {{ invoice.due_date }}</strong></p>{% endif %}
+                            </div>
+                            <div class="inv-from"><strong>{{ invoice.freelancer_name }}</strong><p class="inv-meta">{{ invoice.freelancer_email }}</p></div>
+                        </div>
+                        <div class="bill-to"><span>Bill To:</span><p>{{ invoice.client_name }}</p></div>
+                        <table>
+                            <thead><tr><th>Description</th><th class="text-center">Qty</th><th class="text-right">Rate</th><th class="text-right">Total</th></tr></thead>
+                            <tbody>
+                                {% for item in invoice.line_items %}
+                                <tr><td><strong>{{ item.description }}</strong></td><td class="text-center">{{ item.quantity }}</td><td class="text-right">{{ item.rate }}</td><td class="text-right"><strong>{{ item.total }}</strong></td></tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                        <div class="totals">
+                            <div class="total-row"><span>Subtotal:</span><span>{{ invoice.currency }} {{ invoice.subtotal }}</span></div>
+                            {% if invoice.discount_percent > 0 %}<div class="total-row"><span>Discount ({{ invoice.discount_percent }}%):</span><span>- {{ invoice.currency }} {{ invoice.discount_amount }}</span></div>{% endif %}
+                            <div class="total-row"><span>Tax ({{ invoice.tax_percent }}%):</span><span>{{ invoice.currency }} {{ invoice.tax_amount }}</span></div>
+                            <div class="grand-total"><span>Grand Total:</span><span>{{ invoice.currency }} {{ invoice.grand_total }}</span></div>
+                        </div>
+                        {% if invoice.payment_method %}
+                        <div class="payment-box">
+                            <strong>Payment Method:</strong> {{ invoice.payment_method }}
+                            {% if invoice.payment_details %}<br><span>Account Details: {{ invoice.payment_details }}</span>{% endif %}
+                        </div>
+                        {% endif %}
+                        <div class="btn-group no-print">
+                            <button type="button" onclick="editInvoice()" class="btn-edit">Edit Details</button>
+                            <button type="button" onclick="window.print()" class="btn-success" style="margin-top:0;">Download PDF / Print</button>
+                        </div>
+                    {% else %}
+                        <div class="empty-state"><h3>No Invoice Generated Yet</h3><p>Fill out the details on the left and click Generate.</p></div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-proposal" class="{% if active_tab != 'proposal' %}hidden{% endif %}">
+            <div class="guide-box no-print">
+                <h3>How to Use the Proposal Writer:</h3>
+                <ol class="guide-list">
+                    <li>Enter your name, client name, project title, key skills, and choose a suitable tone (Professional, Friendly, or Bold).</li>
+                    <li>Click <strong>Generate Winning Proposal</strong> and copy the text to send on Fiverr, Upwork, or email.</li>
+                    <li>To create a client bill, click the <strong>Invoice Generator</strong> tab above.</li>
+                </ol>
+            </div>
+
+
+            <div class="grid-layout">
+                <div class="card">
+                    <h2>Client Proposal Details</h2>
+                    <form method="POST">
+                        <input type="hidden" name="form_type" value="proposal">
+                        <div class="row-2">
+                            <div><label>Your Name</label><input type="text" name="your_name" required placeholder="Tayyab Abid"></div>
+                            <div><label>Client Name (Optional)</label><input type="text" name="prop_client" placeholder="John"></div>
+                        </div>
+                        <div class="row-2">
+                            <div><label>Project Title</label><input type="text" name="project_title" required placeholder="Python Web App"></div>
+                            <div><label>Proposal Tone</label><select name="tone"><option value="professional">Professional & Formal</option><option value="friendly">Friendly & Warm</option><option value="persuasive">Bold & Persuasive</option></select></div>
+                        </div>
+                        <div style="margin-bottom: 16px;"><label>Your Key Skills</label><input type="text" name="skills" required placeholder="Python, Flask, HTML, CSS"></div>
+                        <div class="row-2">
+                            <div><label>Delivery Time (Days)</label><input type="number" name="delivery_days" required placeholder="5"></div>
+                            <div><label>Proposed Budget</label><input type="text" name="budget" required placeholder="$150 or PKR 25,000"></div>
+                        </div>
+                        <button type="submit" class="btn-primary">Generate Winning Proposal</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h2>Generated Proposal</h2>
+                    {% if proposal %}
+                        <textarea id="proposal-output" rows="13">{{ proposal }}</textarea>
+                        <button type="button" onclick="copyProposal()" class="btn-success">Copy Proposal to Clipboard</button>
+                    {% else %}
+                        <div class="empty-state"><h3>No Proposal Generated Yet</h3><p>Enter project details on the left to create a winning cover letter.</p></div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        <!-- SEO TEXT: unique, useful text for each page -->
+        <div class="guide-box no-print">
+            {% if page == 'invoice' %}
+            <h2>Create a professional freelance invoice online</h2>
+            <p>A clear invoice gets you paid faster. QuickLance builds a clean invoice from the details you enter: your name or studio, your client, the services you delivered, the quantity and rate for each, and a due date. It adds up the subtotal, applies an optional discount and tax percentage, and shows the grand total in the currency you choose.</p>
+            <h3>What to include on every invoice</h3>
+            <ul class="guide-list">
+                <li>A unique invoice number and the issue date, so both sides can track it.</li>
+                <li>A due date. Clients pay sooner when the deadline is written down.</li>
+                <li>Itemized services with quantity and rate, instead of one lump sum.</li>
+                <li>Your payment method and account details, such as bank transfer / IBAN, JazzCash / EasyPaisa, Payoneer, Wise or PayPal.</li>
+            </ul>
+            <h3>Currencies and PDF</h3>
+            <p>Choose PKR, USD, EUR, GBP, AED, SAR, CAD, AUD, INR or QAR. When the invoice is ready, use Download PDF / Print and pick "Save as PDF" in your browser. No account is needed. If you also need to win the job first, try the <a href="{{ url_for('proposal_page') }}">freelance proposal writer</a>.</p>
+            {% elif page == 'proposal' %}
+            <h2>Write a freelance proposal for Fiverr, Upwork or email</h2>
+            <p>The proposal writer turns a few details into a ready-to-edit draft: your name, the client's name, the project title, your key skills, the delivery time in days and your proposed budget. Choose a professional, friendly or bold tone, then copy the text to the clipboard and paste it where you are applying.</p>
+            <h3>How to make a proposal stand out</h3>
+            <ul class="guide-list">
+                <li>Use the client's name and refer to their project title, so it does not read like a template.</li>
+                <li>Name the skills that match the job, not every skill you have.</li>
+                <li>State the delivery time and the price clearly. Clients compare many offers quickly.</li>
+                <li>End with one simple next step, such as a short chat.</li>
+            </ul>
+            <p>The draft is a starting point. Read it, add one sentence about your most relevant past work, and then send it. Once the client says yes, create the bill with the <a href="{{ url_for('invoice_page') }}">free invoice generator</a>.</p>
+            {% else %}
+            <h2>Free tools for freelancers</h2>
+            <p>QuickLance has two tools for freelancers: an <a href="{{ url_for('invoice_page') }}">invoice generator</a> with multiple currencies, discount, tax and PDF export, and a <a href="{{ url_for('proposal_page') }}">proposal writer</a> with professional, friendly and bold tones for Fiverr, Upwork or email. No signup is needed.</p>
+            {% endif %}
+        </div>
+
+        {% if latest_posts %}
+        <section class="no-print latest-posts">
+            <h2 class="section-title">Guides for freelancers</h2>
+            <div class="post-grid">
+                {% for p in latest_posts %}
+                <a class="post-card" href="{{ p.path }}">
+                    <span class="post-cat">{{ p.category }}</span>
+                    <h3>{{ p.title }}</h3>
+                    <p>{{ p.description }}</p>
+                </a>
+                {% endfor %}
+            </div>
+            <p class="center"><a class="link-btn" href="{{ url_for('blog_index') }}">Read all articles &rarr;</a></p>
+        </section>
+        {% endif %}
+
+            <!-- USER REVIEWS SECTION -->
+        <div id="reviews-section" class="review-section grid-layout no-print">
+            <div class="card">
+                <h2>Leave a Quick Review</h2>
+                <form method="POST">
+                    <input type="hidden" name="form_type" value="review">
+                    <div class="hp" aria-hidden="true"><label>Website</label><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+                    <div class="row-2">
+                        <div><label>Your Name</label><input type="text" name="reviewer_name" required placeholder="e.g. Bilal Ahmed"></div>
+                        <div>
+                            <label>Rating</label>
+                            <select name="rating">
+                                <option value="5">⭐⭐⭐⭐⭐ (5/5 Excellent)</option>
+                                <option value="4">⭐⭐⭐⭐ (4/5 Great)</option>
+                                <option value="3">⭐⭐⭐ (3/5 Good)</option>
+                                <option value="2">⭐⭐ (2/5 Fair)</option>
+                                <option value="1">⭐ (1/5 Poor)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div style="margin-bottom: 12px;">
+                        <label>Your Feedback</label>
+                        <textarea name="review_comment" rows="3" required placeholder="Share your experience using QuickLance..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">Submit Review</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>User Reviews ({{ reviews|length }})</h2>
+                <div class="review-list">
+                    {% if reviews %}
+                        {% for rev in reviews %}
+                        <div class="review-item">
+                            <div class="review-header">
+                                <strong>{{ rev.name }}</strong>
+                                <span style="color:#64748b;">{{ rev.date }}</span>
+                            </div>
+                            <div class="stars">{% for i in range(rev.rating) %}★{% endfor %}</div>
+                            <p style="margin:6px 0 0 0; font-size:14px; color:#334155;">{{ rev.comment }}</p>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="empty-state" style="padding: 35px 15px;">
+                            <p>No reviews yet. Be the first to review QuickLance!</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+{% endblock %}
+{% block scripts %}
+    <script>
+        function switchTab(tab) {
+            document.getElementById('tab-invoice').classList.add('hidden');
+            document.getElementById('tab-proposal').classList.add('hidden');
+            document.getElementById('btn-invoice').classList.remove('active');
+            document.getElementById('btn-proposal').classList.remove('active');
+            document.getElementById('tab-' + tab).classList.remove('hidden');
+            document.getElementById('btn-' + tab).classList.add('active');
+        }
+        function addItem() {
+            const container = document.getElementById('items-container');
+            const newRow = container.querySelector('.item-row').cloneNode(true);
+            const inputs = newRow.querySelectorAll('input');
+            inputs[0].value = ''; inputs[1].value = '1'; inputs[2].value = '';
+            container.appendChild(newRow);
+        }
+        function removeItem(btn) {
+            const container = document.getElementById('items-container');
+            if (container.querySelectorAll('.item-row').length > 1) btn.parentElement.remove();
+            else alert('At least one item is required.');
+        }
+        function editInvoice() {
+            const formCard = document.getElementById('invoice-form-card');
+            formCard.scrollIntoView({ behavior: 'smooth' });
+            formCard.style.boxShadow = '0 0 25px rgba(245, 158, 11, 0.9)';
+            setTimeout(() => { formCard.style.boxShadow = '0 12px 32px rgba(0,0,0,0.35)'; }, 1500);
+        }
+        function previewLogo(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) { localStorage.setItem('quicklance_logo', e.target.result); applyLogo(); };
+                reader.readAsDataURL(file);
+            }
+        }
+        function applyLogo() {
+            const saved = localStorage.getItem('quicklance_logo');
+            const img = document.getElementById('invoice-logo-img');
+            if (saved && img) { img.src = saved; img.style.display = 'block'; }
+        }
+        function copyProposal() {
+            const text = document.getElementById('proposal-output');
+            text.select(); navigator.clipboard.writeText(text.value);
+            alert('Proposal copied to clipboard!');
+        }
+        window.addEventListener("load", applyLogo);
+    </script>
+{% endblock %}

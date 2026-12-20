@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="prose">
+    <h1>Disclaimer</h1>
+    <p class="post-meta">Last updated: {{ updated }}</p>
+
+    <h2>General information only</h2>
+    <p>The tools and articles on QuickLance are for general information and convenience. They are <strong>not legal, tax, accounting or financial advice</strong>. Rules about invoicing, taxes, foreign payments and contracts differ by country and change over time. For decisions about your own situation, talk to a qualified professional such as a tax adviser, accountant or lawyer.</p>
+
+    <h2>Fees, rates and platform rules</h2>
+    <p>Payment providers and freelance platforms (for example Payoneer, Wise, PayPal, Fiverr and Upwork) set their own fees, limits and rules, and change them often. Our articles avoid quoting these as fixed facts. Always check the provider's official website before you rely on any figure.</p>
+
+    <h2>Accuracy of generated documents</h2>
+    <p>The invoice generator calculates totals from the numbers you enter, and the proposal writer creates a draft from a template. Please review every document before you send it. QuickLance is not responsible for mistakes in documents you create or for any payment disputes.</p>
+
+    <h2>External links</h2>
+    <p>Articles may link to other websites for reference. We do not control those sites and are not responsible for their content.</p>
+
+    <h2>Advertising</h2>
+    <p>The Site may display ads served by Google AdSense or other networks. An ad on the Site is not an endorsement of the advertiser.</p>
+
+    <h2>Contact</h2>
+    <p>If you find an error on the Site, please <a href="{{ url_for('contact') }}">tell us</a> and we will correct it.</p>
+</article>
+{% endblock %}

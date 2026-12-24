@@ -20,7 +20,7 @@
     <meta name="twitter:image" content="{{ site }}{{ url_for('static', filename='og-image.png') }}">
     <meta name="theme-color" content="#0b1120">
     <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=3">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=5">
     <script type="application/ld+json">
     {"@context": "https://schema.org", "@type": "Organization", "name": "{{ site_name }}", "url": "{{ site }}/",
      "logo": "{{ site }}{{ url_for('static', filename='og-image.png') }}",
@@ -77,6 +77,23 @@
     </footer>
 
     {% block scripts %}{% endblock %}
+    {% if adsterra %}
+    <script>
+        // Fill each ad slot with the banner size that fits the screen
+        (function () {
+  const units={{ adsterra.units|tojson }}, partner={{ adsterra.partner|tojson }};
+  document.querySelectorAll("[data-ad]").forEach(function(box){
+    const name=box.clientWidth>=units.desktop[1]?"desktop":"mobile", f=document.createElement("iframe");
+    f.width=units[name][1]; f.height=units[name][2]; f.title="Advertisement"; f.scrolling="no";
+    f.setAttribute("sandbox","allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox");
+    // stay hidden until the ad script has loaded, so visitors never see an empty box
+    addEventListener("message",function(e){ if(e.origin===partner && e.source===f.contentWindow && e.data==="ad-ready") box.parentNode.classList.add("ready"); });
+    f.src=partner+"/ad-frame/"+name;
+    box.appendChild(f);
+  });
+        })();
+    </script>
+    {% endif %}
     <script>
         // Animated particle background (skipped for users who prefer reduced motion)
         (function () {

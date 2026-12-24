@@ -143,3 +143,12 @@ footer a:hover { text-decoration: underline; color: #93c5fd; }
     .footer-cols { gap: 30px; }
     .row-2, .row-3 { grid-template-columns: 1fr; }
 }
+
+/* Ads */
+.ad-slot { text-align: center; height: 0; overflow: hidden; }
+.ad-slot.ready { height: auto; margin: 26px auto; }
+.ad-label { display: block; font-size: 11px; color: #94a3b8; margin-bottom: 6px; }
+.ad-frame { min-height: 60px; }
+.ad-frame iframe { border: 0; max-width: 100%; }
+.ad-link { text-align: center; margin: 18px 0; font-size: 13px; }
+.ad-link a { color: #93c5fd; }

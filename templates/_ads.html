@@ -1,0 +1,16 @@
+{# Adsterra slots. The ad frame comes from our partner site's address (AD_PARTNER in app.py), so ad
+   scripts cannot read the invoice form. Turn all of them off with ADSTERRA_ENABLED in app.py. #}
+{% macro banner() %}
+{% if adsterra %}
+<aside class="ad-slot no-print" aria-label="Advertisement">
+    <span class="ad-label">Advertisement</span>
+    <div class="ad-frame" data-ad></div>
+</aside>
+{% endif %}
+{% endmacro %}
+
+{% macro sponsored() %}
+{% if adsterra %}
+<p class="ad-link no-print"><a href="{{ adsterra.smartlink }}" target="_blank" rel="sponsored nofollow noopener noreferrer">Sponsored: see partner offer &rarr;</a></p>
+{% endif %}
+{% endmacro %}

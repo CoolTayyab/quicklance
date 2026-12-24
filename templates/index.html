@@ -8,6 +8,7 @@
     </script>
 {% endblock %}
 {% block content %}
+{% import "_ads.html" as ads with context %}
         <header class="no-print">
             <div style="display: inline-flex; align-items: center; gap: 14px; justify-content: center;">
                 <svg width="46" height="46" viewBox="0 0 100 100" aria-hidden="true">
@@ -197,6 +198,7 @@
                 </div>
             </div>
         </div>
+        {{ ads.banner() }}
         <!-- SEO TEXT: unique, useful text for each page -->
         <div class="guide-box no-print">
             {% if page == 'invoice' %}
@@ -244,6 +246,7 @@
         </section>
         {% endif %}
 
+        {{ ads.sponsored() }}
             <!-- USER REVIEWS SECTION -->
         <div id="reviews-section" class="review-section grid-layout no-print">
             <div class="card">

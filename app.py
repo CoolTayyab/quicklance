@@ -19,6 +19,23 @@ LASTMOD = "2026-12-18"
 # The AdSense script is then added to every page and /ads.txt is served automatically.
 ADSENSE_CLIENT = "ca-pub-9725598464878052"
 
+# Adsterra: small banners plus one labelled sponsored link (templates/_ads.html).
+# Set ADSTERRA_ENABLED = False to remove them from every page.
+# Off since 2026-12-24: adult ads are on for this site at Adsterra and AdSense is reviewing it.
+# /ad-frame below keeps working, because the downloader site shows its banner through it. To bring our own
+# banner back, also set PARTNER_ADS_ENABLED = True in the downloader's app.py.
+ADSTERRA_ENABLED = False
+# The banner is loaded from the partner site's address and theirs from ours (/ad-frame), because the ad
+# script needs allow-same-origin to work and must never get that on the page with the invoice form.
+AD_HOST = "https://bauval.org/22/"
+AD_PARTNER = os.environ.get("AD_PARTNER", "https://tayyabsdownloader.pythonanywhere.com")
+AD_FRAME_UNITS = {"desktop": ("b4d347582a213efe950a5e8aafb1c5d7", 468, 60), "mobile": ("9bc83ad62196774f310b06a78f0d4235", 320, 50)}  # downloader units
+ADSTERRA = {
+    'units': {'desktop': (None, 468, 60), 'mobile': (None, 320, 50)},  # our own banner, served by the partner
+    'partner': AD_PARTNER,
+    'smartlink': 'https://araplhn.org/4/c13ab552ff4a159dbf515f10d17eadb6',
+}
+
 
 def load_data():
     if os.path.exists(DATA_FILE):
@@ -120,7 +137,8 @@ INFO_PAGES = {
 @app.context_processor
 def inject_globals():
     return {'site': SITE, 'site_name': SITE_NAME, 'contact_email': CONTACT_EMAIL,
-            'adsense_client': ADSENSE_CLIENT, 'current_year': datetime.now().year}
+            'adsense_client': ADSENSE_CLIENT,
+            'adsterra': ADSTERRA if ADSTERRA_ENABLED else None, 'current_year': datetime.now().year}
 
 
 # ---------- Tool pages ----------
@@ -349,6 +367,29 @@ def sitemap():
 @app.route('/robots.txt')
 def robots():
     return Response(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n', mimetype='text/plain')
+
+
+@app.route('/ad-frame/<unit>')
+def ad_frame(unit):
+    """An ad for our partner site. It runs on this address, not theirs, so the ad script cannot read their page."""
+    # Only inside a frame: opened directly, the ad script would run as this site.
+    if unit not in AD_FRAME_UNITS or request.headers.get("Sec-Fetch-Dest") != "iframe":
+        return abort(404)
+    key, width, height = AD_FRAME_UNITS[unit]
+    options = json.dumps({"key": key, "format": "iframe", "height": height, "width": width, "params": {}})
+    return (f'<!DOCTYPE html><html><head><meta name="robots" content="noindex"></head><body style="margin:0;overflow:hidden">'
+            f'<script>atOptions={options}</script><script data-cfasync="false" src="{AD_HOST}{key}" '
+            f'onload="parent.postMessage(\'ad-ready\',\'{AD_PARTNER}\')"></script></body></html>', 200, {
+        "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store",
+        "Content-Security-Policy": f"frame-ancestors {AD_PARTNER}"})
+
+
+@app.after_request
+def opener_policy(resp):
+    # a pop-up opened by an ad frame on this address must not be able to read our pages
+    if request.endpoint != 'ad_frame':
+        resp.headers.setdefault('Cross-Origin-Opener-Policy', 'same-origin')
+    return resp
 
 
 @app.route('/ads.txt')

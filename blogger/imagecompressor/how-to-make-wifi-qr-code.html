@@ -1,0 +1,93 @@
+title: How to Make a WiFi QR Code for Free (Home, Shop or Guests)
+labels: QR Code, WiFi, Free Tools
+description: Make a free WiFi QR code so guests can join without typing a password. Copy the exact text format, generate the code, test it and print it safely.
+---
+<p>To make a WiFi QR code, type your network details in a special format, such as <strong>WIFI:T:WPA;S:YourNetwork;P:YourPassword;;</strong>, into a QR code generator and download the image. Guests point their phone camera at it and get an option to join, with no password to type. This guide shows how to write that line correctly, what to do about unusual passwords, and how to share the code safely.</p>
+
+<h2>How a WiFi QR code works</h2>
+<p>A QR code only stores text. If the text is a web address, the phone offers to open it. If the text starts with <strong>WIFI:</strong> and follows a set pattern, most modern phones understand that it describes a network and offer to connect.</p>
+<p>So you don't need a special WiFi generator. Any tool that encodes your exact text will do, including ours. You write the line yourself, and the tool turns it into a code.</p>
+<p>Here is what each part means:</p>
+<table>
+<thead>
+<tr><th>Part</th><th>Meaning</th><th>What to write</th></tr>
+</thead>
+<tbody>
+<tr><td>WIFI:</td><td>Tells the phone this is a network</td><td>Always the same, in capital letters</td></tr>
+<tr><td>T:</td><td>Security type</td><td>WPA for most home and shop routers, WEP for very old ones, nopass for an open network</td></tr>
+<tr><td>S:</td><td>Network name (SSID)</td><td>Exactly as it appears in your phone's WiFi list</td></tr>
+<tr><td>P:</td><td>Password</td><td>Exactly as you would type it</td></tr>
+<tr><td>H:</td><td>Hidden network</td><td>H:true, only if your network name is hidden</td></tr>
+</tbody>
+</table>
+<p>Each part ends with a semicolon, and the whole line ends with one more. That is why you see two semicolons at the end.</p>
+
+<h2>Step by step: make your WiFi QR code</h2>
+<ol>
+<li>Find your network name and password. They are often on a sticker on the router, unless someone has changed them.</li>
+<li>Write the line in a notes app first, so you can check it. For a network called CafeGuest with the password green-tea-2026, it is: <strong>WIFI:T:WPA;S:CafeGuest;P:green-tea-2026;;</strong> These are example details, so replace them with your own.</li>
+<li>Open our <a href="https://imagecompressorhubspro.blogspot.com/p/full-tools-page-header-intro-3-tools.html">free QR code generator</a> and find the box labelled "Enter text or website URL".</li>
+<li>Paste your line and click <strong>Generate QR Code</strong>. The code is made in your browser.</li>
+<li>Click <strong>Download QR Code</strong> to save the image.</li>
+<li>Test it. On your phone, forget the network or use a phone that has never joined it, then scan the code and tap the option to connect.</li>
+</ol>
+<p>Step 6 matters most. If your own phone is already connected, scanning proves very little, because the phone knows the password already.</p>
+
+<h2>Ready-made lines you can copy</h2>
+<ul>
+<li><strong>Normal home or shop network:</strong> WIFI:T:WPA;S:MyNetwork;P:MyPassword;;</li>
+<li><strong>Open network without a password:</strong> WIFI:T:nopass;S:MyNetwork;;</li>
+<li><strong>Hidden network:</strong> WIFI:T:WPA;S:MyNetwork;P:MyPassword;H:true;;</li>
+</ul>
+<p>Use WPA for routers set to WPA2 as well. If your router is set to WPA3 only, support varies between phones, so test with a few of them.</p>
+
+<h2>Names and passwords with special characters</h2>
+<p>Five characters have a job inside the line or can confuse the phone: the semicolon, comma, colon, double quote and backslash. If your network name or password contains one of them, put a backslash directly before it.</p>
+<p>For example, the password <strong>tea;time</strong> becomes <strong>tea\;time</strong> in the line. You don't change the real password on the router. You only change how you write it in the code.</p>
+<p>Capital letters matter too. "CafeGuest" and "cafeguest" are different networks to a phone. Spaces inside a name are allowed, but a stray space before or after it will stop the connection.</p>
+<p>If you keep getting errors, the simplest fix is to change the guest password to letters, numbers and hyphens only.</p>
+
+<h2>Keep your main network private</h2>
+<p>A WiFi QR code is your password in picture form. Anyone who scans it can read the password as plain text, and a photo of the code works just as well as the original. Treat it with some care:</p>
+<ul>
+<li><strong>Use a guest network if your router has one.</strong> Many routers let you switch on a second network with its own password. This usually keeps visitors apart from your own computers, printers and cameras. Check your router's manual for how it works on your model.</li>
+<li><strong>Don't post the code online.</strong> A photo of your shop counter on social media can share it by accident.</li>
+<li><strong>Place it indoors.</strong> A code on the front window can be scanned by people who never come in.</li>
+<li><strong>Change the password from time to time.</strong> You will need a new code after each change, because the old one keeps the old password.</li>
+</ul>
+
+<h2>Print it so it scans the first time</h2>
+<p>For a card on a table or counter, a code about 3 to 4 cm wide is a sensible starting size. For a wall sign that people scan from further away, go larger and test from the real distance.</p>
+<ul>
+<li>Leave plain white space on all four sides of the code. Add it in your design, as the downloaded image may not include much of a border.</li>
+<li>Keep the code dark on a white background.</li>
+<li>Resize it evenly so that it stays square. If it looks blurry when enlarged, use a smaller size.</li>
+<li>Write "Scan to join our WiFi" next to it, with the network name underneath.</li>
+<li>If you laminate the card, check that ceiling lights don't reflect on it.</li>
+</ul>
+<p>It also helps to print the password in small text below the code, for laptops and older phones that can't scan. Our main guide on <a href="https://imagecompressorhubspro.blogspot.com/2026/12/how-to-make-qr-code-for-free-website.html">making a QR code for free</a> has more printing tips, plus codes for WhatsApp, menus and business cards.</p>
+<p>If you save the finished sign as an image for your design or website, PNG keeps the edges of the squares sharp. Our comparison of <a href="https://imagecompressorhubspro.blogspot.com/2026/12/jpg-vs-png-vs-webp-which-image-format.html">JPG, PNG and WebP</a> explains why.</p>
+
+<h2>WiFi QR code not working? Check these first</h2>
+<table>
+<thead>
+<tr><th>What happens</th><th>Likely cause</th><th>What to do</th></tr>
+</thead>
+<tbody>
+<tr><td>The phone shows the line as plain text</td><td>A typing mistake in the pattern, or a scanner app that doesn't support WiFi codes</td><td>Check WIFI: and every semicolon, then try the phone's own camera app</td></tr>
+<tr><td>The phone tries to join but fails</td><td>Wrong password, wrong capital letters or a missing backslash</td><td>Join once by typing the password by hand, then copy it exactly</td></tr>
+<tr><td>Network not found</td><td>The name doesn't match, the network is hidden or you are out of range</td><td>Compare the name with the WiFi list and add H:true if it is hidden</td></tr>
+<tr><td>Nothing happens at all</td><td>The code is too small, blurry or has no white border</td><td>Print it larger with space around it</td></tr>
+<tr><td>It worked last month but not now</td><td>The password was changed</td><td>Make a new code</td></tr>
+</tbody>
+</table>
+
+<h2>Frequently asked questions</h2>
+<h3>Do guests need an app to scan a WiFi QR code?</h3>
+<p>Usually not. The built-in camera on most recent iPhones and Android phones can read these codes. On some Android phones, the scanner is in the WiFi settings or the quick settings panel instead.</p>
+<h3>Can people see my password from the QR code?</h3>
+<p>Yes. The password is stored as readable text inside the code, so only share it with people you would tell the password to. A separate guest network is the safer choice.</p>
+<h3>Does a WiFi QR code expire?</h3>
+<p>No. It keeps working for as long as the network name, password and security type stay the same. If you change any of them, make a new code.</p>
+<h3>Can my phone make the code for me?</h3>
+<p>Often, yes. Many Android phones have a Share button in the WiFi settings that shows a code for the network you are using, and newer iPhones have a similar option in the Passwords app. Making your own image is handy when you want to print a sign.</p>
